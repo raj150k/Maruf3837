@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Universe 2D</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+
+    /* 🌈 SOFT BACKGROUND ANIMATION */
+    background: linear-gradient(270deg, #ffffff, #ffe6f0, #fff0f5);
+    background-size: 600% 600%;
+    animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+/* CENTER BUTTON */
+#startBtn {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    padding: 30px 50px;
+    font-size: 30px;
+    
+    border: none;
+    border-radius: 20px;
+    
+    background: #ff4d6d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* LOVE TEXT */
+.love {
+    position: absolute;
+    font-size: 40px;
+    font-weight: bold;
+    color: #ff4d6d;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* FLOAT TEXT (3D EFFECT) */
+.floatText {
+    position: absolute;
+    font-size: 45px;
+    font-weight: bold;
+    color: #ff3399;
+    pointer-events: none;
+    animation: float3D 2s ease-out forwards;
+}
+
+@keyframes float3D {
+    0% {
+        transform: translateY(0) scale(0.5) perspective(300px) translateZ(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-200px) scale(1.5) perspective(300px) translateZ(200px);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">এই যে মেডাম এইখানে চাপ দেন ❤️</button>
+
+<script>
+
+let loves = [];
+
+/* CREATE LOVE */
+function createLove() {
+    const el = document.createElement("div");
+    el.className = "love";
+
+    el.innerHTML = `
+        💗...I LOVE YOU...💗<br>
+        💗..... ইশা .....💗
+    `;
+
+    let x = Math.random() * (window.innerWidth - 250);
+    let y = Math.random() * (window.innerHeight - 120);
+
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+
+    el.vx = (Math.random() - 0.5) * 2;
+    el.vy = (Math.random() - 0.5) * 2;
+
+    /* CLICK → 3D FLOAT TEXT */
+    el.onclick = (e) => {
+        e.stopPropagation();
+        spawnText(x, y);
+    };
+
+    document.body.appendChild(el);
+    loves.push(el);
+}
+
+/* SIMPLE MOVE */
+function animate() {
+    for (let el of loves) {
+
+        let x = parseFloat(el.style.left);
+        let y = parseFloat(el.style.top);
+
+        x += el.vx;
+        y += el.vy;
+
+        if (x < 0 || x > window.innerWidth - 250) el.vx *= -1;
+        if (y < 0 || y > window.innerHeight - 120) el.vy *= -1;
+
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+    }
+
+    requestAnimationFrame(animate);
+}
+
+/* 💖 FLOAT "মারুফ + ইশা" (3D POP) */
+function spawnText(x, y) {
+    for (let i = 0; i < 5; i++) {
+        const t = document.createElement("div");
+        t.className = "floatText";
+        t.innerText = "মারুফ + ইশা";
+
+        t.style.left = x + "px";
+        t.style.top = y + "px";
+
+        document.body.appendChild(t);
+
+        setTimeout(() => t.remove(), 2000);
+    }
+}
+
+/* START */
+document.getElementById("startBtn").onclick = () => {
+    document.getElementById("startBtn").style.display = "none";
+
+    for (let i = 0; i < 25; i++) {
+        createLove();
+    }
+
+    animate();
+};
+
+</script>
+
+</body>
+</html>
